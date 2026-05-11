@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lani Soto — Marketing Portfolio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f7f4f0; }
+  .port { max-width: 680px; margin: 0 auto; }
+
+  .hero { padding: 3rem 2.5rem 2.5rem; background: #1a1210; position: relative; overflow: hidden; }
+  .hero-bg-circle { position: absolute; right: -60px; top: -60px; width: 260px; height: 260px; border-radius: 50%; background: rgba(139,26,46,0.09); pointer-events: none; }
+  .hero-bg-circle2 { position: absolute; right: 60px; bottom: -80px; width: 180px; height: 180px; border-radius: 50%; background: rgba(107,58,92,0.07); pointer-events: none; }
+  .avail-pill { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.07); border: 0.5px solid rgba(255,255,255,0.13); border-radius: 20px; padding: 4px 12px; font-size: 10.5px; color: #c8b89a; margin-bottom: 1.75rem; }
+  .dot { width: 5px; height: 5px; border-radius: 50%; background: #7dba84; display: inline-block; }
+  .hero-name { font-size: 36px; font-weight: 500; color: #f5f0ea; letter-spacing: -1px; margin-bottom: 6px; }
+  .hero-title { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: #c8906a; margin-bottom: 18px; font-weight: 500; }
+  .hero-bio { font-size: 13px; line-height: 1.85; color: #a89b8e; max-width: 480px; margin-bottom: 22px; }
+  .hero-bio strong { color: #d4c4b4; font-weight: 500; }
+  .contact-row { display: flex; gap: 18px; flex-wrap: wrap; }
+  .contact-item { font-size: 11px; color: #7a6e65; display: flex; align-items: center; gap: 5px; }
+  .contact-item a { color: #7a6e65; text-decoration: none; }
+
+  .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); background: #231a16; border-top: 0.5px solid rgba(255,255,255,0.04); }
+  .stat { padding: 1.25rem; text-align: center; border-right: 0.5px solid rgba(255,255,255,0.04); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-size: 24px; font-weight: 500; color: #8B1A2E; margin-bottom: 3px; }
+  .stat-label { font-size: 9.5px; color: #6a5e55; letter-spacing: 1px; text-transform: uppercase; }
+
+  .body-wrap { background: #f7f4f0; }
+  .section { padding: 2rem 2.5rem; }
+  .section-label { font-size: 9.5px; letter-spacing: 2.5px; text-transform: uppercase; color: #8B1A2E; margin-bottom: 1.5rem; font-weight: 500; display: flex; align-items: center; gap: 10px; }
+  .section-label::after { content: ''; flex: 1; height: 0.5px; background: #ddd4c8; }
+
+  .featured-project { background: #1a1210; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; position: relative; overflow: hidden; }
+  .fp-glow { position: absolute; top: -40px; right: -40px; width: 150px; height: 150px; border-radius: 50%; background: rgba(139,26,46,0.09); pointer-events: none; }
+  .fp-badge { display: inline-flex; align-items: center; gap: 5px; background: rgba(139,26,46,0.13); border: 0.5px solid rgba(139,26,46,0.33); border-radius: 20px; padding: 3px 10px; font-size: 10px; color: #c8906a; margin-bottom: 12px; letter-spacing: 0.5px; }
+  .fp-name { font-size: 16px; font-weight: 500; color: #f0e8df; margin-bottom: 3px; }
+  .fp-company { font-size: 11px; color: #8B1A2E; font-weight: 500; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .fp-date { font-size: 10px; color: #6a5e55; margin-bottom: 10px; }
+  .fp-desc { font-size: 12.5px; line-height: 1.8; color: #9a8c82; margin-bottom: 14px; }
+  .fp-tag-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  .fp-tag { font-size: 10px; padding: 3px 9px; border-radius: 20px; background: rgba(255,255,255,0.05); color: #a89b8e; border: 0.5px solid rgba(255,255,255,0.07); }
+  .fp-tag.hot { background: rgba(139,26,46,0.13); color: #c8906a; border-color: rgba(139,26,46,0.27); }
+
+  .project { background: #fff; border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 0.75rem; border: 0.5px solid #e8dfd6; position: relative; }
+  .project::before { content: ''; position: absolute; left: 0; top: 16px; bottom: 16px; width: 2px; background: linear-gradient(180deg, transparent, rgba(107,58,92,0.33), transparent); border-radius: 2px; }
+  .project-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2px; flex-wrap: wrap; gap: 6px; }
+  .project-name { font-size: 13.5px; font-weight: 500; color: #1a1614; }
+  .project-date { font-size: 10px; color: #b0a49a; }
+  .project-company { font-size: 11px; color: #6B3A5C; font-weight: 500; margin-bottom: 8px; }
+  .project-desc { font-size: 12px; line-height: 1.8; color: #6b5f57; margin-bottom: 10px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag { font-size: 10px; padding: 2px 8px; border-radius: 20px; background: #f5f0eb; color: #7a6e65; border: 0.5px solid #e0d6cc; }
+
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .skill-card { background: #fff; border: 0.5px solid #e8dfd6; border-radius: 8px; padding: 12px 14px; }
+  .skill-top { display: flex; align-items: center; gap: 7px; margin-bottom: 7px; }
+  .skill-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+  .skill-dot.red { background: #8B1A2E; }
+  .skill-dot.purple { background: #6B3A5C; }
+  .skill-dot.brown { background: #7a5c44; }
+  .skill-dot.neutral { background: #c8b89a; }
+  .skill-category { font-size: 9.5px; letter-spacing: 1.5px; text-transform: uppercase; color: #9a8e85; font-weight: 500; }
+  .skill-items { font-size: 11.5px; color: #6b5f57; line-height: 1.65; }
+
+  .edu-block { background: #fff; border: 0.5px solid #e8dfd6; border-radius: 8px; padding: 1.25rem 1.5rem; display: flex; align-items: center; gap: 14px; }
+  .edu-icon { width: 38px; height: 38px; border-radius: 50%; background: #f5eff5; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .edu-school { font-size: 13px; font-weight: 500; color: #1a1614; margin-bottom: 3px; }
+  .edu-degree { font-size: 11.5px; color: #8a7d74; }
+
+  .divider { height: 0.5px; background: linear-gradient(90deg, transparent, #d4c9be, transparent); margin: 0 2.5rem; }
+
+  .footer { background: #1a1210; padding: 1.25rem 2.5rem; text-align: center; }
+  .footer-text { font-size: 10.5px; color: #5a4e47; letter-spacing: 0.5px; }
+
+  @media (max-width: 480px) {
+    .hero { padding: 2rem 1.5rem; }
+    .section { padding: 1.5rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .hero-name { font-size: 28px; }
+    .contact-row { gap: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="port">
+
+  <div class="hero">
+    <div class="hero-bg-circle"></div>
+    <div class="hero-bg-circle2"></div>
+    <div class="avail-pill"><span class="dot"></span> Open to full-time opportunities</div>
+    <div class="hero-name">Lani Soto</div>
+    <div class="hero-title">Marketing &nbsp;&middot;&nbsp; Social Media &nbsp;&middot;&nbsp; Brand Activations</div>
+    <div class="hero-bio">
+      Marketing professional with experience in <strong>brand activations, social media content, and consumer engagement</strong> across lifestyle and consumer brands. Comfortable on camera, deeply tuned into beauty and wellness culture, and passionate about creating work that genuinely connects with people.
+    </div>
+    <div class="contact-row">
+      <div class="contact-item"><i class="ti ti-mail"></i> <a href="mailto:lanisoto318@gmail.com">lanisoto318@gmail.com</a></div>
+      <div class="contact-item"><i class="ti ti-phone"></i> 714-333-5873</div>
+      <div class="contact-item"><i class="ti ti-map-pin"></i> Orange, CA</div>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-num">4+</div><div class="stat-label">Years experience</div></div>
+    <div class="stat"><div class="stat-num">4</div><div class="stat-label">Brands represented</div></div>
+    <div class="stat"><div class="stat-num">8+</div><div class="stat-label">Cities activated</div></div>
+  </div>
+
+  <div class="body-wrap">
+    <div class="section">
+      <div class="section-label">Featured work</div>
+
+      <div class="featured-project">
+        <div class="fp-glow"></div>
+        <div class="fp-badge"><i class="ti ti-star" style="font-size:11px"></i> Most recent</div>
+        <div class="fp-name">Barbie Truck &mdash; Coachella x Nylon Party</div>
+        <div class="fp-company">Tangram &nbsp;&middot;&nbsp; Barbie Truck</div>
+        <div class="fp-date">April 2026</div>
+        <div class="fp-desc">
+          Served as the primary brand liaison for the Barbie Truck activation at the Nylon Magazine Coachella party, one of the most high-profile cultural moments of festival season. Managed all points of contact for event hosting logistics, coordinating directly with venue and event organizers to secure and execute the activation on behalf of the brand.
+        </div>
+        <div class="fp-tag-row">
+          <span class="fp-tag hot">Coachella 2026</span>
+          <span class="fp-tag hot">Nylon Magazine</span>
+          <span class="fp-tag">Brand liaison</span>
+          <span class="fp-tag">Event coordination</span>
+          <span class="fp-tag">Stakeholder management</span>
+          <span class="fp-tag">Experiential marketing</span>
+        </div>
+      </div>
+
+      <div class="featured-project">
+        <div class="fp-glow"></div>
+        <div class="fp-badge"><i class="ti ti-world" style="font-size:11px"></i> International collaboration</div>
+        <div class="fp-name">CME Group Tour Championship x Sanrio Japan</div>
+        <div class="fp-company">Tangram &nbsp;&middot;&nbsp; Sanrio Japan &nbsp;&middot;&nbsp; Tiburon Golf Club, Naples FL</div>
+        <div class="fp-date">November 2025</div>
+        <div class="fp-desc">
+          Staffed a week-long brand activation at one of the LPGA Tour's premier championship events, working directly alongside the Sanrio Japan marketing team as their on-the-ground execution partner. Managed the Hello Kitty truck photo op experience, facilitated mascot rotation logistics, and distributed Sanrio Japan provided merchandise to attendees throughout the event.
+        </div>
+        <div class="fp-tag-row">
+          <span class="fp-tag hot">LPGA Tour</span>
+          <span class="fp-tag hot">Sanrio Japan</span>
+          <span class="fp-tag">International brand coordination</span>
+          <span class="fp-tag">Week-long activation</span>
+          <span class="fp-tag">Photo op management</span>
+          <span class="fp-tag">Mascot logistics</span>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-header">
+          <div class="project-name">Nationwide Brand Activations</div>
+          <div class="project-date">Oct 2021 &ndash; Present</div>
+        </div>
+        <div class="project-company">Hello Kitty Cafe Truck &nbsp;&middot;&nbsp; Sanrio / Tangram</div>
+        <div class="project-desc">
+          Selected as the on-camera brand representative for a nationally touring experiential campaign across 8+ US cities including San Diego, San Francisco, Charlotte, San Antonio, Phoenix, and Naples. Appeared on local news media segments, coordinated with mall and venue contacts, oversaw product seeding and gifting logistics, and captured behind-the-scenes content at each stop.
+        </div>
+        <div class="tag-row">
+          <span class="tag">On-camera media appearances</span>
+          <span class="tag">Experiential marketing</span>
+          <span class="tag">Venue coordination</span>
+          <span class="tag">Product seeding</span>
+          <span class="tag">8+ US cities</span>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-header">
+          <div class="project-name">Social Media &amp; Live Commerce</div>
+          <div class="project-date">May &ndash; Jun 2023</div>
+        </div>
+        <div class="project-company">HOVSCO</div>
+        <div class="project-desc">
+          Developed TikTok-first short-form video content and supported live social commerce campaigns driving real-time audience engagement and product awareness. Contributed to content calendars, trend research, and performance tracking.
+        </div>
+        <div class="tag-row">
+          <span class="tag">TikTok content creation</span>
+          <span class="tag">Live commerce</span>
+          <span class="tag">Content strategy</span>
+          <span class="tag">Performance tracking</span>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-header">
+          <div class="project-name">Front Office Operations &amp; Staff Training</div>
+          <div class="project-date">Jul 2019 &ndash; Jun 2021</div>
+        </div>
+        <div class="project-company">Allstate Insurance</div>
+        <div class="project-desc">
+          Managed all front desk operations and onboarded every incoming staff member. Demonstrated strong organizational ownership, cross-functional communication, and consistent reliability in a client-facing environment.
+        </div>
+        <div class="tag-row">
+          <span class="tag">Operations management</span>
+          <span class="tag">Staff training</span>
+          <span class="tag">Client communications</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-label">Skills &amp; tools</div>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-top"><span class="skill-dot red"></span><div class="skill-category">Content creation</div></div>
+          <div class="skill-items">TikTok &middot; Instagram &middot; Short-form video &middot; Content calendars &middot; Trend monitoring</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-top"><span class="skill-dot purple"></span><div class="skill-category">Brand &amp; events</div></div>
+          <div class="skill-items">Brand activations &middot; Experiential marketing &middot; Product seeding &middot; Gifting logistics</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-top"><span class="skill-dot brown"></span><div class="skill-category">Community</div></div>
+          <div class="skill-items">Consumer engagement &middot; Influencer campaigns &middot; Community management &middot; UGC</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-top"><span class="skill-dot neutral"></span><div class="skill-category">Tools</div></div>
+          <div class="skill-items">Canva &middot; CapCut &middot; Adobe Suite &middot; Google Docs &middot; Microsoft Office</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-label">Education</div>
+      <div class="edu-block">
+        <div class="edu-icon"><i class="ti ti-school" style="font-size:18px; color:#6B3A5C;"></i></div>
+        <div>
+          <div class="edu-school">California State University, Fullerton</div>
+          <div class="edu-degree">Bachelor of Business Administration &mdash; Marketing</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">lanisoto318@gmail.com &nbsp;&middot;&nbsp; Orange, CA &nbsp;&middot;&nbsp; Available for full-time opportunities</div>
+  </div>
+
+</div>
+</body>
+</html>
